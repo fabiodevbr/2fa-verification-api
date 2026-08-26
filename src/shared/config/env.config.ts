@@ -10,6 +10,7 @@ export const envConfig = () => ({
     from: process.env.MAIL_FROM,
     gmailUser: process.env.GMAIL_USER,
     gmailAppPassword: process.env.GMAIL_APP_PASSWORD,
+    gmailSecretId: process.env.GMAIL_SECRET_ID,
   },
   redis: {
     url: process.env.REDIS_URL,

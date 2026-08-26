@@ -6,18 +6,22 @@ import { VerificationCodeRepository } from '../../domain/repositories/verificati
 export class RedisVerificationCodeRepository implements VerificationCodeRepository {
   private readonly storage = new Map<string, VerificationCode>();
 
-  async save(verificationCode: VerificationCode): Promise<void> {
+  save(verificationCode: VerificationCode): Promise<void> {
     this.storage.set(
       this.getKey(verificationCode.email, verificationCode.purpose),
       verificationCode,
     );
+
+    return Promise.resolve();
   }
 
-  async findLatestByEmailAndPurpose(
+  findLatestByEmailAndPurpose(
     email: string,
     purpose: string,
   ): Promise<VerificationCode | null> {
-    return this.storage.get(this.getKey(email, purpose)) ?? null;
+    return Promise.resolve(
+      this.storage.get(this.getKey(email, purpose)) ?? null,
+    );
   }
 
   private getKey(email: string, purpose: string): string {

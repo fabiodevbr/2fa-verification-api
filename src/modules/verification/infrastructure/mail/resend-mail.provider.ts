@@ -5,9 +5,11 @@ import { MailProvider, SendVerificationCodeInput } from './mail.provider';
 export class ResendMailProvider implements MailProvider {
   private readonly logger = new Logger(ResendMailProvider.name);
 
-  async sendVerificationCode(input: SendVerificationCodeInput): Promise<void> {
+  sendVerificationCode(input: SendVerificationCodeInput): Promise<void> {
     this.logger.log(
       `Verification code for ${input.to} (${input.purpose}): ${input.code}`,
     );
+
+    return Promise.resolve();
   }
 }

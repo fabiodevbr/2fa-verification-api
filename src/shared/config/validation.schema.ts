@@ -21,6 +21,9 @@ export const validationSchema: Record<string, ValidationRule> = {
   GMAIL_APP_PASSWORD: {
     required: true,
   },
+  GMAIL_SECRET_ID: {
+    required: false,
+  },
   MAIL_FROM: {
     required: false,
   },
