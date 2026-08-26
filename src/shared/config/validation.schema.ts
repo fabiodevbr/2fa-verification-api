@@ -15,8 +15,11 @@ export const validationSchema: Record<string, ValidationRule> = {
   REDIS_URL: {
     required: false,
   },
-  RESEND_API_KEY: {
-    required: false,
+  GMAIL_USER: {
+    required: true,
+  },
+  GMAIL_APP_PASSWORD: {
+    required: true,
   },
   MAIL_FROM: {
     required: false,

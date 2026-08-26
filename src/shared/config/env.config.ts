@@ -8,7 +8,8 @@ export const envConfig = () => ({
   },
   mail: {
     from: process.env.MAIL_FROM,
-    resendApiKey: process.env.RESEND_API_KEY,
+    gmailUser: process.env.GMAIL_USER,
+    gmailAppPassword: process.env.GMAIL_APP_PASSWORD,
   },
   redis: {
     url: process.env.REDIS_URL,

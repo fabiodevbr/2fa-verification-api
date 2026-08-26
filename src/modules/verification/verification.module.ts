@@ -5,8 +5,8 @@ import { VerifyVerificationCodeUseCase } from './application/use-cases/verify-ve
 import { VerificationCodeRepository } from './domain/repositories/verification-code.repository';
 import { CodeGeneratorService } from './domain/services/code-generator.service';
 import { CodeHasherService } from './domain/services/code-hasher.service';
+import { GmailMailProvider } from './infrastructure/mail/gmail-mail.provider';
 import { MailProvider } from './infrastructure/mail/mail.provider';
-import { ResendMailProvider } from './infrastructure/mail/resend-mail.provider';
 import { RedisVerificationCodeRepository } from './infrastructure/persistence/redis-verification-code.repository';
 import { BcryptCodeHasherService } from './infrastructure/security/bcrypt-code-hasher.service';
 import { RandomCodeGeneratorService } from './infrastructure/security/random-code-generator.service';
@@ -32,7 +32,7 @@ import { VerificationController } from './presentation/http/controllers/verifica
     },
     {
       provide: MailProvider,
-      useClass: ResendMailProvider,
+      useClass: GmailMailProvider,
     },
   ],
 })
