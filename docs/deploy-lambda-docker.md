@@ -24,7 +24,25 @@ Secret value:
 
 Use a Google App Password, not your normal Gmail password.
 
-## 2. Build the Lambda image locally
+## 2. Create the DynamoDB table
+
+Create a DynamoDB table for verification codes:
+
+```txt
+Table name: verification-codes
+Partition key: pk
+Sort key: sk
+Billing mode: On-demand
+TTL attribute: ttl
+```
+
+Enable TTL:
+
+```bash
+aws dynamodb update-time-to-live --table-name verification-codes --region sa-east-1 --time-to-live-specification "Enabled=true,AttributeName=ttl"
+```
+
+## 3. Build the Lambda image locally
 
 ```bash
 npm run docker:build
@@ -57,7 +75,7 @@ curl -XPOST 'http://localhost:9000/2015-03-31/functions/function/invocations' \
   }'
 ```
 
-## 3. Create an ECR repository
+## 4. Create an ECR repository
 
 ```bash
 aws ecr create-repository \
@@ -65,7 +83,7 @@ aws ecr create-repository \
   --region us-east-1
 ```
 
-## 4. Push the image to ECR
+## 5. Push the image to ECR
 
 Set these variables:
 
@@ -92,7 +110,7 @@ docker tag 2fa-verification-api:lambda \
 docker push "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY:$IMAGE_TAG"
 ```
 
-## 5. Create the Lambda function
+## 6. Create the Lambda function
 
 Create an IAM role for Lambda with:
 
@@ -110,6 +128,24 @@ Add an inline policy allowing the function to read only the Gmail secret:
       "Effect": "Allow",
       "Action": ["secretsmanager:GetSecretValue"],
       "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:2fa-verification-api/gmail-*"
+    }
+  ]
+}
+```
+
+Add DynamoDB access for the verification codes table:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem"
+      ],
+      "Resource": "arn:aws:dynamodb:sa-east-1:123456789012:table/verification-codes"
     }
   ]
 }
@@ -134,10 +170,10 @@ Configure environment variables:
 aws lambda update-function-configuration \
   --function-name 2fa-verification-api \
   --region "$AWS_REGION" \
-  --environment 'Variables={GMAIL_SECRET_ID=2fa-verification-api/gmail,VERIFICATION_DEFAULT_PURPOSE=login,VERIFICATION_CODE_TTL_SECONDS=300}'
+  --environment 'Variables={GMAIL_SECRET_ID=2fa-verification-api/gmail,VERIFICATION_DEFAULT_PURPOSE=login,VERIFICATION_CODE_TTL_SECONDS=300,VERIFICATION_CODES_TABLE_NAME=verification-codes}'
 ```
 
-## 6. Create API Gateway
+## 7. Create API Gateway
 
 In AWS Console:
 
@@ -161,7 +197,7 @@ https://your-api-id.execute-api.us-east-1.amazonaws.com/verification/send
 https://your-api-id.execute-api.us-east-1.amazonaws.com/verification/verify
 ```
 
-## 7. Cost safety checklist
+## 8. Cost safety checklist
 
 - Do not enable provisioned concurrency.
 - Use API Gateway HTTP API, not REST API, unless you need REST-only features.

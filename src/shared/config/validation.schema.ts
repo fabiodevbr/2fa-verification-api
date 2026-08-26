@@ -12,8 +12,8 @@ export const validationSchema: Record<string, ValidationRule> = {
     required: false,
     default: 300,
   },
-  REDIS_URL: {
-    required: false,
+  VERIFICATION_CODES_TABLE_NAME: {
+    required: true,
   },
   GMAIL_USER: {
     required: true,

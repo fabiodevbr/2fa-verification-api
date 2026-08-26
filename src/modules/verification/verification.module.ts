@@ -7,7 +7,7 @@ import { CodeGeneratorService } from './domain/services/code-generator.service';
 import { CodeHasherService } from './domain/services/code-hasher.service';
 import { GmailMailProvider } from './infrastructure/mail/gmail-mail.provider';
 import { MailProvider } from './infrastructure/mail/mail.provider';
-import { RedisVerificationCodeRepository } from './infrastructure/persistence/redis-verification-code.repository';
+import { DynamoVerificationCodeRepository } from './infrastructure/persistence/dynamo-verification-code.repository';
 import { BcryptCodeHasherService } from './infrastructure/security/bcrypt-code-hasher.service';
 import { RandomCodeGeneratorService } from './infrastructure/security/random-code-generator.service';
 import { VerificationController } from './presentation/http/controllers/verification.controller';
@@ -20,7 +20,7 @@ import { VerificationController } from './presentation/http/controllers/verifica
     VerifyVerificationCodeUseCase,
     {
       provide: VerificationCodeRepository,
-      useClass: RedisVerificationCodeRepository,
+      useClass: DynamoVerificationCodeRepository,
     },
     {
       provide: CodeGeneratorService,
