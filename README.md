@@ -79,13 +79,26 @@ src/
   setup-swagger.ts
   app.module.ts
   health/
+    health.controller.ts
+    health.module.ts
   modules/
     verification/
       domain/
+        entities/
+        enums/
+        repositories/
+        services/
       application/
+        dto/
+        use-cases/
       infrastructure/
+        mail/
+        persistence/
+        security/
       presentation/
+        http/
   shared/
+    config/
 ```
 
 The `verification` module follows a layered approach:
